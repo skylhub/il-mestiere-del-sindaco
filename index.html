@@ -1397,39 +1397,34 @@
         <button type="button" class="gallery-close-btn" id="closeContactBtn" aria-label="Chiudi modulo contatti">&times;</button>
       </div>
       <div class="contact-body">
-        <iframe name="formsubmitTargetFrame" id="formsubmitTargetFrame" style="display:none;" title="Risposta invio modulo"></iframe>
-
-        <form id="contactForm" action="https://formsubmit.co/gcfox38+ilmestieredelsindaco@gmail.com" method="POST" target="formsubmitTargetFrame" novalidate>
+        <form id="contactForm" novalidate>
           <!-- Campo anti-spam nascosto -->
-          <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
-          <input type="hidden" name="_subject" id="formsubmitSubject" value="[Il Mestiere del Sindaco] Nuovo messaggio">
-          <input type="hidden" name="_template" value="table">
-          <input type="hidden" name="_captcha" value="false">
+          <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
 
           <div class="contact-row">
             <div class="form-group">
               <label for="contactNome">Nome <span class="req">*</span></label>
-              <input type="text" id="contactNome" name="Nome" class="form-control" placeholder="Il tuo nome" required>
+              <input type="text" id="contactNome" name="nome" class="form-control" placeholder="Il tuo nome" required>
             </div>
             <div class="form-group">
               <label for="contactCognome">Cognome <span class="req">*</span></label>
-              <input type="text" id="contactCognome" name="Cognome" class="form-control" placeholder="Il tuo cognome" required>
+              <input type="text" id="contactCognome" name="cognome" class="form-control" placeholder="Il tuo cognome" required>
             </div>
           </div>
 
           <div class="form-group">
             <label for="contactEmail">Email <span class="req">*</span></label>
-            <input type="email" id="contactEmail" name="Email" class="form-control" placeholder="nome@esempio.it" required>
+            <input type="email" id="contactEmail" name="email" class="form-control" placeholder="nome@esempio.it" required>
           </div>
 
           <div class="form-group">
             <label for="contactSubject">Oggetto <span class="req">*</span></label>
-            <input type="text" id="contactSubject" name="Oggetto" class="form-control" placeholder="Oggetto del messaggio" required>
+            <input type="text" id="contactSubject" name="subject" class="form-control" placeholder="Oggetto del messaggio" required>
           </div>
 
           <div class="form-group">
             <label for="contactMessage">Testo <span class="req">*</span></label>
-            <textarea id="contactMessage" name="Messaggio" class="form-control" placeholder="Scrivi qui la tua richiesta o commento..." required></textarea>
+            <textarea id="contactMessage" name="message" class="form-control" placeholder="Scrivi qui la tua richiesta o commento..." required></textarea>
           </div>
 
           <label class="form-privacy-check" for="contactPrivacyCheck">
@@ -1562,7 +1557,8 @@
       closeYtBtn.addEventListener("click", closeYoutubeModal);
       ytBackdrop.addEventListener("click", closeYoutubeModal);
 
-      /* Contact Popup Logic & Native FormSubmit POST Submission */
+      /* Contact Popup Logic & Web3Forms Submission */
+      const WEB3FORMS_ACCESS_KEY = "78ec26df-bcef-4bd4-8f41-720cb402095c";
       const contactModal = document.getElementById("contactModal");
       const openContactBtn = document.getElementById("openContactBtn");
       const closeContactBtn = document.getElementById("closeContactBtn");
@@ -1570,9 +1566,6 @@
       const contactForm = document.getElementById("contactForm");
       const contactStatus = document.getElementById("contactStatus");
       const contactSubmitBtn = document.getElementById("contactSubmitBtn");
-      const formsubmitSubject = document.getElementById("formsubmitSubject");
-      const formsubmitTargetFrame = document.getElementById("formsubmitTargetFrame");
-      let isSubmittingForm = false;
 
       function openContactModal(e) {
         if (e) e.preventDefault();
@@ -1600,20 +1593,8 @@
         openContactModal();
       }
 
-      if (formsubmitTargetFrame) {
-        formsubmitTargetFrame.addEventListener("load", function () {
-          if (!isSubmittingForm) return;
-          isSubmittingForm = false;
-          contactSubmitBtn.disabled = false;
-          contactSubmitBtn.textContent = "Invia Messaggio";
-          contactStatus.textContent = "Messaggio inoltrato! Se è il primo invio verso questo indirizzo, controlla la casella gcfox38@gmail.com (anche Spam) per attivare il modulo.";
-          contactStatus.className = "contact-status success";
-          contactForm.reset();
-        });
-      }
-
       if (contactForm) {
-        contactForm.addEventListener("submit", function (e) {
+        contactForm.addEventListener("submit", async function (e) {
           e.preventDefault();
           contactStatus.className = "contact-status";
           contactStatus.textContent = "";
@@ -1624,6 +1605,7 @@
           const subject = document.getElementById("contactSubject").value.trim();
           const message = document.getElementById("contactMessage").value.trim();
           const privacyOk = document.getElementById("contactPrivacyCheck").checked;
+          const botcheck = contactForm.querySelector('input[name="botcheck"]').checked;
 
           const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
@@ -1646,14 +1628,46 @@
             return;
           }
 
-          if (formsubmitSubject) {
-            formsubmitSubject.value = "[Il Mestiere del Sindaco] " + subject;
-          }
-
-          isSubmittingForm = true;
           contactSubmitBtn.disabled = true;
           contactSubmitBtn.textContent = "Invio in corso...";
-          contactForm.submit();
+
+          try {
+            const response = await fetch("https://api.web3forms.com/submit", {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+                "Accept": "application/json"
+              },
+              body: JSON.stringify({
+                access_key: WEB3FORMS_ACCESS_KEY,
+                name: nome + " " + cognome,
+                nome: nome,
+                cognome: cognome,
+                email: email,
+                replyto: email,
+                subject: "[Il Mestiere del Sindaco] " + subject,
+                message: message,
+                from_name: "Il Mestiere del Sindaco",
+                botcheck: botcheck
+              })
+            });
+
+            const result = await response.json();
+
+            if (response.ok && result.success) {
+              contactStatus.textContent = "Messaggio inviato con successo! Riceverai una risposta al più presto.";
+              contactStatus.classList.add("success");
+              contactForm.reset();
+            } else {
+              throw new Error(result.message || "Errore durante l'invio");
+            }
+          } catch (err) {
+            contactStatus.textContent = "Si è verificato un problema nell'invio. Riprova tra qualche istante o scrivi a gcfox38@gmail.com.";
+            contactStatus.classList.add("error");
+          } finally {
+            contactSubmitBtn.disabled = false;
+            contactSubmitBtn.textContent = "Invia Messaggio";
+          }
         });
       }
 
