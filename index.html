@@ -1,522 +1,1573 @@
 <!DOCTYPE html>
 <html lang="it">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Il Mestiere del Sindaco</title>
-  <link rel="icon" type="image/x-icon" href="ilmestiere.ico" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Il Mestiere del Sindaco di Giancarlo Volpe: manuale di sopravvivenza per amministratori locali.">
+  <title>Il Mestiere del Sindaco | Giancarlo Volpe</title>
+
+  <!-- Favicon -->
+  <link rel="icon" href="ilmestiere.ico" sizes="any">
+  <link rel="shortcut icon" href="ilmestiere.ico" type="image/x-icon">
 
   <!-- Google Tag Manager -->
-  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-  })(window,document,'script','dataLayer','GTM-KX6B7WCC');</script>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KX6B7WCC"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
   <!-- End Google Tag Manager -->
 
-  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <!-- jQuery required for 3D Gallery Animation -->
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 
   <style>
     :root {
-      --bg-color: #f8fafc;
-      --surface-color: #ffffff;
-      --text-color: #0f172a;
-      --muted-color: #475569;
-      --accent-color: #1e3a8a;
-      --accent-hover: #1d4ed8;
-      --border-color: #e2e8f0;
+      --bg: #f5f7fa;
+      --surface: #ffffff;
+      --surface-soft: #eef2f7;
+      --text: #111827;
+      --muted: #6b7280;
+      --border: #d9e1ea;
+      --accent: #1e40af;
+      --accent-light: #dbeafe;
+      --accent-glow: rgba(30, 64, 175, 0.15);
+      --gold: #f59e0b;
+      --youtube: #dc2626;
+      --youtube-glow: rgba(220, 38, 38, 0.22);
+      --shadow: 0 18px 50px rgba(17, 24, 39, 0.08);
+      --radius: 24px;
+      --hero-overlay: rgba(245, 247, 250, 0.92);
+      --hero-overlay-mid: rgba(245, 247, 250, 0.72);
+      --hero-overlay-end: rgba(245, 247, 250, 0.18);
+      --hero-text: #111827;
     }
 
-    body.dark-theme {
-      --bg-color: #0f172a;
-      --surface-color: #1e293b;
-      --text-color: #f1f5f9;
-      --muted-color: #94a3b8;
-      --accent-color: #3b82f6;
-      --accent-hover: #60a5fa;
-      --border-color: #334155;
+    html[data-theme="dark"] {
+      --bg: #0b1220;
+      --surface: #111827;
+      --surface-soft: #0f172a;
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --border: rgba(255, 255, 255, 0.08);
+      --accent: #60a5fa;
+      --accent-light: #1e3a5f;
+      --accent-glow: rgba(96, 165, 250, 0.15);
+      --gold: #fbbf24;
+      --youtube: #ef4444;
+      --youtube-glow: rgba(239, 68, 68, 0.25);
+      --shadow: 0 20px 60px rgba(0, 0, 0, 0.30);
+      --hero-overlay: rgba(11, 18, 32, 0.94);
+      --hero-overlay-mid: rgba(11, 18, 32, 0.72);
+      --hero-overlay-end: rgba(11, 18, 32, 0.22);
+      --hero-text: #e5e7eb;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background-color: var(--bg-color);
-      color: var(--text-color);
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
       line-height: 1.6;
-      transition: background-color 0.25s ease, color 0.25s ease;
+      transition: background-color 0.3s ease, color 0.3s ease;
     }
 
-    header {
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 20px 24px;
+    body.modal-open {
+      overflow: hidden;
+    }
+
+    a { color: inherit; }
+    .container { width: min(1160px, calc(100% - 32px)); margin: 0 auto; }
+
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: color-mix(in srgb, var(--bg) 86%, transparent);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      min-height: 74px;
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      border-bottom: 1px solid var(--border-color);
+      justify-content: space-between;
+      gap: 20px;
     }
 
     .brand {
-      font-weight: 700;
-      font-size: 1.15rem;
-      letter-spacing: -0.02em;
-    }
-
-    #themeToggle {
-      background: var(--surface-color);
-      color: var(--text-color);
-      border: 1px solid var(--border-color);
-      padding: 8px 14px;
-      border-radius: 8px;
-      cursor: pointer;
-      font-size: 0.9rem;
-    }
-
-    main {
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 48px 24px;
-    }
-
-    .hero {
-      display: grid;
-      grid-template-columns: 1fr 1.3fr;
-      gap: 48px;
+      display: inline-flex;
       align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      text-decoration: none;
     }
 
-    @media (max-width: 768px) {
-      .hero {
-        grid-template-columns: 1fr;
-        gap: 28px;
-      }
+    .brand-mark {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 5px var(--accent-glow);
     }
 
-    .book-cover {
+    .nav-right {
       display: flex;
-      justify-content: center;
       align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
     }
 
-    .book-cover img {
-      max-width: 320px;
+    .menu { display: flex; align-items: center; }
+    .menu a {
+      margin-left: 18px;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.92rem;
+      text-decoration: none;
+    }
+    .menu a:hover { color: var(--text); }
+
+    .theme-toggle,
+    .hamburger {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.85rem;
+    }
+
+    .theme-toggle:hover,
+    .hamburger:hover { transform: translateY(-1px); }
+
+    .hamburger {
+      display: none;
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      font-size: 1.2rem;
+    }
+
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      inset: 74px 0 auto 0;
+      z-index: 40;
+      padding: 18px 16px 20px;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .mobile-menu.open { display: block; }
+
+    .mobile-menu a {
+      display: block;
+      padding: 14px 10px;
+      border-radius: 14px;
+      color: var(--text);
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .mobile-menu a:hover { background: var(--surface-soft); }
+
+    .hero { padding: 24px 0 0; }
+
+    .hero-shell {
+      overflow: hidden;
+      border: 1px solid var(--border);
+      border-radius: 30px;
+      box-shadow: var(--shadow);
+      background: linear-gradient(
+        135deg,
+        var(--hero-overlay) 0%,
+        var(--hero-overlay-mid) 50%,
+        var(--hero-overlay-end) 100%
+      );
+    }
+
+    .hero-content {
       width: 100%;
-      border-radius: 10px;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+      padding: 48px;
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr;
+      gap: 30px;
+      align-items: end;
     }
 
-    h1 {
-      font-size: 2.3rem;
-      line-height: 1.2;
-      margin-bottom: 16px;
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      width: fit-content;
+      margin-bottom: 12px;
+      padding: 8px 16px;
+      border: 1px solid var(--accent);
+      border-radius: 999px;
+      background: var(--accent-light);
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 700;
     }
 
-    .subtitle {
-      color: var(--muted-color);
-      font-size: 1.1rem;
-      margin-bottom: 24px;
+    .hero h1 {
+      max-width: 14ch;
+      margin: 0 0 12px;
+      color: var(--hero-text);
+      font-size: clamp(2.4rem, 5vw, 4.2rem);
+      line-height: 0.98;
+      letter-spacing: -0.03em;
     }
 
-    .actions-group {
+    .hero .subtitle {
+      margin-bottom: 12px;
+      color: var(--accent);
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+
+    .hero p {
+      max-width: 58ch;
+      margin: 0;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    .hero-actions {
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
-      margin-bottom: 24px;
+      margin-top: 24px;
     }
 
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 12px 20px;
-      border-radius: 8px;
-      font-weight: 600;
+      gap: 8px;
+      padding: 11px 18px;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      font-weight: 800;
       text-decoration: none;
       cursor: pointer;
-      border: none;
-      font-size: 0.95rem;
-      transition: transform 0.15s ease, background-color 0.2s ease;
+      transition: all 0.28s ease;
     }
 
-    .btn:hover {
-      transform: translateY(-1px);
-    }
+    .btn:hover { transform: translateY(-2px); }
 
     .btn-primary {
-      background-color: var(--accent-color);
+      background: var(--accent);
       color: #ffffff;
+      box-shadow: 0 14px 30px var(--accent-glow);
     }
 
-    .btn-primary:hover {
-      background-color: var(--accent-hover);
+    .btn-primary:hover { box-shadow: 0 18px 40px var(--accent-glow); }
+
+    .btn-youtube {
+      background: var(--youtube);
+      color: #ffffff;
+      box-shadow: 0 14px 30px var(--youtube-glow);
     }
+
+    .btn-youtube:hover { box-shadow: 0 18px 40px var(--youtube-glow); }
 
     .btn-secondary {
-      background-color: var(--surface-color);
-      color: var(--text-color);
-      border: 1px solid var(--border-color);
+      border-color: var(--border);
+      background: var(--surface);
+      color: var(--text);
     }
 
-    .store-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 12px;
+    .btn-secondary:hover { background: var(--surface-soft); }
+
+    .btn-gold {
+      background: var(--gold);
+      color: #111827;
+      box-shadow: 0 14px 30px rgba(245, 158, 11, 0.25);
     }
 
-    footer {
-      max-width: 1100px;
-      margin: 48px auto 0;
+    .btn-gold:hover { box-shadow: 0 18px 40px rgba(245, 158, 11, 0.35); }
+
+    .hero-card {
+      justify-self: center;
+      width: min(100%, 290px);
       padding: 24px;
-      border-top: 1px solid var(--border-color);
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      background: color-mix(in srgb, var(--surface) 82%, transparent);
+      text-align: center;
+      backdrop-filter: blur(10px);
+    }
+
+    .book-cover {
+      display: block;
+      width: 140px;
+      height: 200px;
+      margin: 0 auto 16px;
+      border-radius: 12px;
+      object-fit: cover;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+    }
+
+    .hero-card h3 { margin: 0 0 6px; }
+
+    .price {
+      margin: 8px 0;
+      color: var(--accent);
+      font-size: 1.8rem;
+      font-weight: 900;
+    }
+
+    .price small {
+      color: var(--muted);
       font-size: 0.9rem;
-      color: var(--muted-color);
+      font-weight: 400;
     }
 
-    footer a {
-      color: var(--accent-color);
-      text-decoration: none;
+    main { padding: 40px 0 72px; }
+
+    .section {
+      margin-top: 48px;
+      scroll-margin-top: 90px;
     }
 
-    footer a:hover {
-      text-decoration: underline;
+    .section-head {
+      max-width: 760px;
+      margin: 0 auto 24px;
+      text-align: center;
     }
 
-    /* Popup Centrati con Flexbox (Galleria & YouTube) */
-    .media-modal {
-      display: none;
-      position: fixed;
-      inset: 0;
-      z-index: 9000;
-      background: rgba(0, 0, 0, 0.85);
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-    }
-
-    .media-modal.open {
-      display: flex;
-    }
-
-    .media-modal-content {
-      position: relative;
-      max-width: 900px;
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .media-modal-content img {
-      max-width: 100%;
-      max-height: 80vh;
-      border-radius: 10px;
-      object-fit: contain;
-    }
-
-    .video-wrapper {
-      position: relative;
-      width: 100%;
-      padding-bottom: 56.25%;
-      height: 0;
-    }
-
-    .video-wrapper iframe {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      border: 0;
-      border-radius: 10px;
-    }
-
-    .modal-close {
-      position: absolute;
-      top: -40px;
-      right: 0;
-      background: none;
-      border: none;
-      color: #ffffff;
+    .section-head h2 {
+      margin: 0;
       font-size: 2rem;
-      cursor: pointer;
     }
 
-    /* Modal Privacy Policy */
-    .privacy-modal-overlay {
-      display: none;
-      position: fixed;
-      inset: 0;
-      z-index: 9999;
-      background: rgba(0, 0, 0, 0.72);
-      backdrop-filter: blur(4px);
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
+    .section-head .badge {
+      display: inline-block;
+      margin-bottom: 12px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--accent-light);
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 800;
     }
 
-    .privacy-modal-overlay.active {
-      display: flex;
+    .section-head p {
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-size: 1.05rem;
     }
 
-    .privacy-modal-box {
-      background: #ffffff;
-      color: #1f2937;
-      max-width: 720px;
-      width: 100%;
-      max-height: 85vh;
-      border-radius: 14px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    /* --- Split Media Cards (Galleria vs YouTube Intervista) --- */
+    .media-split-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .gallery-preview-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px 28px;
+      text-align: center;
+      box-shadow: var(--shadow);
       display: flex;
       flex-direction: column;
-      overflow: hidden;
-      position: relative;
-    }
-
-    .privacy-modal-header {
-      display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 18px 24px;
-      border-bottom: 1px solid #e5e7eb;
+      transition: transform 0.25s ease;
     }
 
-    .privacy-modal-header h2 {
-      margin: 0;
+    .gallery-preview-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .gallery-preview-card h3 {
+      margin: 10px 0 8px;
       font-size: 1.25rem;
     }
 
-    .privacy-close-btn {
-      background: none;
-      border: none;
-      font-size: 1.6rem;
-      line-height: 1;
-      cursor: pointer;
-      color: #6b7280;
-      padding: 4px 8px;
+    .gallery-preview-card p {
+      color: var(--muted);
+      margin: 0 0 22px;
+      font-size: 0.95rem;
+      max-width: 42ch;
     }
 
-    .privacy-close-btn:hover {
-      color: #111827;
+    .card-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
     }
 
-    .privacy-modal-body {
+    .card-pill-gallery {
+      background: var(--accent-light);
+      color: var(--accent);
+    }
+
+    .card-pill-youtube {
+      background: rgba(220, 38, 38, 0.12);
+      color: var(--youtube);
+    }
+
+    /* --- Modals (Gallery + YouTube Popup + Privacy Popup) --- */
+    .gallery-modal,
+    .yt-modal,
+    .privacy-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .privacy-modal {
+      z-index: 120;
+    }
+
+    .gallery-modal.active,
+    .yt-modal.active,
+    .privacy-modal.active {
+      display: flex;
+    }
+
+    .gallery-backdrop,
+    .yt-backdrop,
+    .privacy-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.88);
+      backdrop-filter: blur(8px);
+    }
+
+    .gallery-dialog {
+      position: relative;
+      z-index: 101;
+      width: min(1080px, 98vw);
+      height: 85vh;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .yt-dialog {
+      position: relative;
+      z-index: 101;
+      width: min(920px, 96vw);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .privacy-dialog {
+      position: relative;
+      z-index: 121;
+      width: min(740px, 96vw);
+      max-height: 85vh;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .privacy-body {
       padding: 22px 24px;
       overflow-y: auto;
       line-height: 1.65;
       font-size: 0.95rem;
     }
 
-    .privacy-modal-body h3 {
-      margin-top: 1.3rem;
-      margin-bottom: 0.4rem;
+    .privacy-body h4 {
+      margin: 1.25rem 0 0.4rem;
       font-size: 1.05rem;
-      color: #111827;
+      color: var(--accent);
     }
 
-    .privacy-modal-body p,
-    .privacy-modal-body ul {
-      margin-bottom: 0.85rem;
+    .privacy-body p,
+    .privacy-body ul {
+      margin: 0 0 0.85rem;
+      color: var(--muted);
     }
 
-    .privacy-modal-body ul {
+    .privacy-body strong {
+      color: var(--text);
+    }
+
+    .privacy-body ul {
       padding-left: 1.2rem;
+    }
+
+    .privacy-body a {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+
+    .yt-video-wrapper {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #000000;
+    }
+
+    .yt-video-wrapper iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .gallery-dialog-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 24px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .gallery-dialog-header h3 {
+      margin: 0;
+      font-size: 1.2rem;
+    }
+
+    .gallery-close-btn {
+      background: transparent;
+      border: none;
+      color: var(--text);
+      font-size: 1.8rem;
+      line-height: 1;
+      cursor: pointer;
+      padding: 4px 8px;
+      border-radius: 8px;
+    }
+
+    .gallery-close-btn:hover {
+      background: var(--surface-soft);
+    }
+
+    /* --- 3D CodePen Animation Integrated Gallery Styles --- */
+    .gallery-viewport {
+      position: relative;
+      flex: 1;
+      overflow: auto;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 30px 15px;
+      background: var(--surface-soft);
+    }
+
+    .demo__gallery {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      width: 100%;
+      max-width: 920px;
+      gap: 12px;
+      perspective: 800px;
+      position: relative;
+    }
+
+    .demo__placeholder {
+      width: 130px;
+      height: 130px;
+      background-size: cover;
+      background-position: top center;
+      border-radius: 10px;
+      cursor: pointer;
+      border: 2px solid var(--border);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+      position: relative;
+    }
+
+    .demo__placeholder:hover {
+      transform: translateY(-4px) scale(1.04);
+      border-color: var(--accent);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    }
+
+    .demo__placeholder.video-tile::after {
+      content: "▶";
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      background: rgba(0,0,0,0.4);
+      color: #fff;
+      font-size: 1.5rem;
+      border-radius: 8px;
+    }
+
+    .demo__placeholder.article-tile::after {
+      content: "📰";
+      position: absolute;
+      bottom: 6px;
+      right: 6px;
+      background: rgba(30, 64, 175, 0.85);
+      color: #fff;
+      font-size: 0.85rem;
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+
+    /* Expanded View Overlay - Centratura universale su qualsiasi schermo */
+    .gallery-expanded-view {
+      position: absolute;
+      inset: 0;
+      z-index: 20;
+      background: rgba(0, 0, 0, 0.94);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      padding: 24px 84px;
+    }
+
+    .gallery-expanded-view.active {
+      display: flex;
+    }
+
+    #expandedMediaContainer {
+      flex: 1;
+      min-height: 0;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .gallery-expanded-content {
+      display: block;
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      border-radius: 12px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+      object-fit: contain;
+    }
+
+    .gallery-expanded-controls {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      z-index: 30;
+    }
+
+    .gallery-expanded-close {
+      padding: 8px 20px;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .gallery-link-btn {
+      padding: 8px 20px;
+      background: var(--gold);
+      color: #111827;
+      border: none;
+      border-radius: 999px;
+      font-weight: 800;
+      text-decoration: none;
+      font-size: 0.9rem;
+    }
+
+    /* Navigation Arrows Styles */
+    .gallery-nav-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      font-size: 2.2rem;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      user-select: none;
+      z-index: 30;
+      line-height: 1;
+    }
+
+    .gallery-nav-btn:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      transform: translateY(-50%) scale(1.1);
+    }
+
+    .gallery-nav-left { left: 20px; }
+    .gallery-nav-right { right: 20px; }
+
+    .grid-3,
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .card,
+    .pricing-card,
+    .author-card,
+    .chapter-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    .card {
+      padding: 24px;
+      border-radius: var(--radius);
+      transition: transform 0.25s ease;
+    }
+
+    .card:hover,
+    .pricing-card:hover { transform: translateY(-4px); }
+
+    .card h3 {
+      margin: 0 0 8px;
+      color: var(--accent);
+      font-size: 1.15rem;
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .chapter-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .chapter-item {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 18px 20px;
+      border-radius: 16px;
+      transition: all 0.25s ease;
+    }
+
+    .chapter-item:hover {
+      transform: translateX(4px);
+      background: var(--surface-soft);
+    }
+
+    .chapter-num {
+      display: grid;
+      flex-shrink: 0;
+      width: 36px;
+      height: 36px;
+      place-items: center;
+      border-radius: 10px;
+      background: var(--accent-light);
+      color: var(--accent);
+      font-size: 0.9rem;
+      font-weight: 800;
+    }
+
+    .chapter-item h3 { margin: 0; font-size: 1rem; }
+    .chapter-item p { margin: 2px 0 0; color: var(--muted); font-size: 0.88rem; }
+
+    .author-card {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      padding: 32px;
+      border-radius: var(--radius);
+    }
+
+    .author-card img {
+      flex: 0 0 140px;
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .author-card h3 { margin: 0 0 6px; }
+    .author-card .role { color: var(--accent); font-weight: 700; }
+    .author-card p { margin: 12px 0 0; color: var(--muted); }
+
+    .pricing-card {
+      position: relative;
+      padding: 28px 24px;
+      border-radius: var(--radius);
+      text-align: center;
+      transition: transform 0.25s ease;
+    }
+
+    .pricing-card.featured {
+      border-color: var(--accent);
+      transform: scale(1.04);
+    }
+
+    .pricing-card.featured:hover {
+      transform: scale(1.04) translateY(-4px);
+    }
+
+    .pricing-card.featured::before {
+      content: "Disponibile";
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 4px 16px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 0.75rem;
+      font-weight: 800;
+    }
+
+    .pricing-card h3 { margin: 0; }
+    .price-big { margin: 12px 0; color: var(--accent); font-size: 1.5rem; font-weight: 900; }
+
+    .pricing-card ul { margin: 16px 0; padding: 0; list-style: none; text-align: left; }
+    .pricing-card li { display: flex; align-items: center; gap: 8px; padding: 6px 0; font-size: 0.92rem; }
+    .pricing-card li::before { content: "✓"; color: var(--accent); font-weight: 900; }
+    .pricing-card .btn { width: 80%; }
+
+    footer { padding: 30px 0; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.9rem; }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    footer strong { color: var(--text); }
+    .footer-links { display: flex; gap: 15px; }
+    .footer-links a { color: var(--muted); text-decoration: none; }
+    .footer-links a:hover { color: var(--text); }
+
+    @media (max-width: 960px) {
+      .grid-3, .pricing-grid, .hero-content { grid-template-columns: 1fr; }
+      .author-card { flex-direction: column; text-align: center; }
+      .hero-card { justify-self: start; }
+      .hamburger { display: inline-flex; align-items: center; justify-content: center; }
+      .menu { display: none; }
+    }
+
+    @media (max-width: 768px) {
+      .media-split-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 560px) {
+      .nav-inner { min-height: 66px; }
+      .brand { font-size: 0.9rem; }
+      .theme-toggle { padding: 9px 11px; }
+      .hamburger { width: 42px; height: 42px; }
+      .mobile-menu { inset: 66px 0 auto 0; }
+      .hero-content { padding: 32px 24px; }
+      .hero h1 { font-size: 2.5rem; }
+      .hero .subtitle { font-size: 1.05rem; }
+      .section-head h2 { font-size: 1.75rem; }
+      .pricing-card.featured, .pricing-card.featured:hover { transform: none; }
+      .footer-inner { flex-direction: column; align-items: flex-start; }
+      .demo__placeholder { width: 100px; height: 100px; }
+      .gallery-expanded-view { padding: 16px 56px; }
+      .gallery-nav-btn { width: 42px; height: 42px; font-size: 1.8rem; }
+      .gallery-nav-left { left: 8px; }
+      .gallery-nav-right { right: 8px; }
     }
   </style>
 </head>
+
 <body>
   <!-- Google Tag Manager (noscript) -->
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX6B7WCC"
   height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <!-- End Google Tag Manager (noscript) -->
 
-  <header>
-    <div class="brand">Il Mestiere del Sindaco</div>
-    <button type="button" id="themeToggle">Cambia tema</button>
-  </header>
+  <nav class="nav" aria-label="Navigazione principale">
+    <div class="container nav-inner">
+      <a class="brand" href="#top" aria-label="Torna all'inizio">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>Il Mestiere del Sindaco</span>
+      </a>
 
-  <main>
-    <section class="hero">
-      <div class="book-cover">
-        <!-- Sostituisci src con il percorso reale della tua copertina -->
-        <img src="copertina.jpg" alt="Copertina Il Mestiere del Sindaco" />
+      <div class="nav-right">
+        <div class="menu">
+          <a href="#galleria" class="open-gallery-trigger">Galleria</a>
+          <a href="#manuale">Il Manuale</a>
+          <a href="#indice">Indice</a>
+          <a href="#autore">Autore</a>
+          <a href="#acquista">Acquista</a>
+        </div>
+
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Cambia tema">
+          <span id="themeLabel">Light</span>
+        </button>
+
+        <button class="hamburger" id="hamburgerBtn" type="button" aria-label="Opzioni menu" aria-expanded="false" aria-controls="mobileMenu">☰</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#galleria" class="open-gallery-trigger">Galleria</a>
+    <a href="#manuale">Il Manuale</a>
+    <a href="#indice">Indice</a>
+    <a href="#autore">Autore</a>
+    <a href="#acquista">Acquista</a>
+  </div>
+
+  <section class="hero" id="top">
+    <div class="container hero-shell">
+      <div class="hero-content">
+        <div>
+          <div class="eyebrow">📖 Manuale di sopravvivenza per amministratori locali</div>
+          <div class="subtitle">Tutto quello che gli atti non dicono</div>
+
+          <h1>Il Mestiere del Sindaco</h1>
+
+          <p>Una guida concreta, nata dall'esperienza sul campo, per chi vuole amministrare con consapevolezza: tra decisioni difficili, relazioni, organizzazione dell'ente e responsabilità verso la comunità.</p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#acquista">Acquista il libro →</a>
+            <a class="btn btn-secondary" href="#indice">Sfoglia l'indice</a>
+          </div>
+        </div>
+
+        <aside class="hero-card" aria-label="Informazioni sul libro">
+          <img class="book-cover" src="https://ilmestieredelsindaco.com/copertinaLibro0.jpg" alt="Copertina del libro Il Mestiere del Sindaco" width="140" height="200">
+          <h3>Il Mestiere del Sindaco</h3>
+          <div class="price">€ 14,00 <small>145 pagine</small></div>
+          <a class="btn btn-gold" href="#acquista" style="width: 90%; margin-top: 8px;">Acquista ora</a>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+
+    <!-- GALLERIA & INTERVISTA SECTION -->
+    <section id="galleria" class="section">
+      <div class="section-head">
+        <span class="badge">Raccolta Media & Rassegna Stampa</span>
+        <h2>Galleria Fotografica, Video e Articoli</h2>
+        <p>Sfoglia le immagini, le locandine, gli articoli dedicati alle presentazioni o guarda l'intervista video all'autore.</p>
       </div>
 
-      <div>
-        <h1>Il Mestiere del Sindaco</h1>
-        <p class="subtitle">Racconti, esperienze amministrative e retroscena della vita pubblica locale.</p>
-
-        <div class="actions-group">
-          <button type="button" id="openGalleryBtn" class="btn btn-primary">Apri Galleria</button>
-          <button type="button" id="openYoutubeBtn" class="btn btn-secondary">Guarda l'Intervista Video</button>
+      <div class="media-split-grid">
+        <!-- Card 1: Galleria 3D -->
+        <div class="gallery-preview-card">
+          <div>
+            <span class="card-pill card-pill-gallery">📸 Archivio Foto & Stampa</span>
+            <h3>Esplora i contenuti multimediali</h3>
+            <p>Apri la galleria 3D interattiva con tutti gli scatti dagli eventi, le locandine e gli articoli pubblicati sui giornali.</p>
+          </div>
+          <button type="button" class="btn btn-primary open-gallery-trigger" id="openGalleryBtn">
+            Apri Galleria & Rassegna Stampa
+          </button>
         </div>
 
-        <p><strong>Acquista o ordina il libro:</strong></p>
-        <div class="store-links">
-          <a href="https://www.amazon.it/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Ordina su Amazon</a>
-          <a href="https://www.coopshop.it/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Ordina su Coop</a>
-          <a href="https://www.store.rubbettinoeditore.it/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Ordina su Rubbettino</a>
+        <!-- Card 2: Intervista YouTube (Popup separato) -->
+        <div class="gallery-preview-card">
+          <div>
+            <span class="card-pill card-pill-youtube">▶ Video Approfondimento</span>
+            <h3>Guarda l'intervista su YouTube</h3>
+            <p>Un dialogo diretto sui temi del libro, le sfide quotidiane dei primi cittadini e i retroscena dell'amministrazione locale.</p>
+          </div>
+          <button type="button" class="btn btn-youtube" id="openYoutubeBtn">
+            🎬 Guarda l'Intervista Video
+          </button>
         </div>
+      </div>
+    </section>
+
+    <section id="manuale" class="section">
+      <div class="section-head">
+        <span class="badge">Il valore</span>
+        <h2>Oltre la burocrazia</h2>
+        <p>Non una semplice raccolta di norme, ma un percorso per comprendere il lavoro quotidiano del sindaco: il rapporto con i cittadini, la squadra, le istituzioni e le scelte che costruiscono una comunità.</p>
+      </div>
+
+      <div class="grid-3">
+        <article class="card">
+          <h3>⚖️ Più che un TUEL</h3>
+          <p>Il libro parte dalle regole, ma soprattutto racconta come affrontare la distanza tra l'indirizzo politico e la pratica amministrativa.</p>
+        </article>
+
+        <article class="card">
+          <h3>🛡️ Il lato umano del ruolo</h3>
+          <p>Pressione, aspettative, conflitti e delusioni: strumenti di riflessione per mantenere lucidità, equilibrio e senso della responsabilità.</p>
+        </article>
+
+        <article class="card">
+          <h3>🛠️ Esperienza operativa</h3>
+          <p>Dalla campagna elettorale ai primi passi in Comune, fino al fine mandato: casi, consigli e situazioni concrete maturate sul campo.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="indice" class="section">
+      <div class="section-head">
+        <span class="badge">Indice</span>
+        <h2>Dieci tappe per amministrare</h2>
+        <p>Il percorso effettivo del libro: dalla scelta di candidarsi alla conclusione del mandato, con un'appendice dedicata ai fondamenti della democrazia e delle funzioni pubbliche.</p>
+      </div>
+
+      <div class="chapter-list">
+        <article class="chapter-item">
+          <div class="chapter-num">1</div>
+          <div>
+            <h3>Perché fare il sindaco: una professione o una missione?</h3>
+            <p>Motivazioni, responsabilità, impegno personale e realtà dei Comuni italiani.</p>
+          </div>
+        </article>
+
+        <article class="chapter-item">
+          <div class="chapter-num">2</div>
+          <div>
+            <h3>La campagna elettorale: strategie per vincere</h3>
+            <p>Candidabilità, programma, comunicazione, squadra e organizzazione della competizione elettorale.</p>
+          </div>
+        </article>
+
+        <article class="chapter-item">
+          <div class="chapter-num">3</div>
+          <div>
+            <h3>I primi passi: iniziare bene e ottenere subito risultati</h3>
+            <p>Giunta, deleghe, giuramento, vertici amministrativi e rapporto iniziale con la struttura dell'ente.</p>
+          </div>
+        </article>
+
+        <article class="chapter-item">
+          <div class="chapter-num">4</div>
+          <div>
+            <h3>Chi me lo ha fatto fare? Aspettative e delusioni</h3>
+            <p>Come superare i primi ostacoli, gestire le difficoltà e non perdere la direzione del mandato.</p>
+          </div>
+        </article>
+
+        <article class="chapter-item">
+          <div class="chapter-num">5</div>
+          <div>
+            <h3>L'organizzazione del comune e i falsi miti</h3>
+            <p>La famigerata burocrazia, il ruolo del TUEL e l'equilibrio tra politica, gestione e responsabilità.</p>
+          </div>
+        </article>
+
+        <article class="chapter-item">
+          <div class="chapter-num">6</div>
+          <div>
+            <h3>Le relazioni interne ed esterne</h3>
+            <p>Sindacati, dirigenti, istituzioni e imprenditori: costruire collaborazione senza perdere autorevolezza.</p>
+          </div>
+        </article>
+
+        <article class="chapter-item">
+          <div class="chapter-num">7</div>
+          <div>
+            <h3>L'esperienza della pandemia</h3>
+            <p>Una riflessione sulla gestione dell'emergenza e sul ruolo di prossimità del sindaco.</p>
+          </div>
+        </article>
+
+        <article class="chapter-item">
+          <div class="chapter-num">8</div>
+          <div>
+            <h3>Comunicare bene: 10 regole per dialogare sui social</h3>
+            <p>Presenza pubblica, ascolto e comunicazione istituzionale nell'ecosistema digitale.</p>
+          </div>
+        </article>
+
+        <article class="chapter-item">
+          <div class="chapter-num">9</div>
+          <div>
+            <h3>L'intelligenza artificiale tra burocrazia e politica</h3>
+            <p>Opportunità, limiti e uso consapevole delle nuove tecnologie nella pubblica amministrazione.</p>
+          </div>
+        </article>
+
+        <article class="chapter-item">
+          <div class="chapter-num">10</div>
+          <div>
+            <h3>Fine mandato: stanchezza o rilancio</h3>
+            <p>Bilancio dell'esperienza, risultati per la comunità e decisioni sul futuro impegno politico.</p>
+          </div>
+        </article>
+
+        <article class="chapter-item">
+          <div class="chapter-num">+</div>
+          <div>
+            <h3>Appendice</h3>
+            <p>Il discorso di Pericle agli Ateniesi e articoli selezionati della Costituzione della Repubblica italiana.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="autore" class="section">
+      <div class="section-head">
+        <span class="badge">L'esperienza</span>
+        <h2>Chi scrive questa guida</h2>
+      </div>
+
+      <div class="author-card">
+        <img src="https://ilmestieredelsindaco.com/00.jpg" alt="Giancarlo Volpe" width="140" height="140">
+
+        <div>
+          <h3>Giancarlo Volpe</h3>
+          <div class="role">Esperto di governance locale e amministrazione pubblica</div>
+          <p>Venticinque anni di esperienza a fianco di una dozzina di sindaci di diverse estrazioni politiche. Trasforma l'osservazione diretta della vita amministrativa in una guida per chi si appresta a entrare nella politica locale.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="acquista" class="section">
+      <div class="section-head">
+        <span class="badge">Il libro</span>
+        <h2>Scegli dove acquistarlo</h2>
+        <p>Edizione di 145 pagine, disponibile al prezzo di € 14,00.</p>
+      </div>
+
+      <div class="pricing-grid">
+        <article class="pricing-card">
+          <h3>Coop</h3>
+          <div class="price-big">€ 14,00</div>
+
+          <ul>
+            <li>Edizione cartacea</li>
+            <li>145 pagine</li>
+            <li>Acquisto online</li>
+          </ul>
+
+          <a class="btn btn-secondary" href="https://www.librerie.coop/libri/9788849889765-il-mestiere-del-sindaco-rubbettino-editore/" target="_blank" rel="noopener noreferrer">Acquista</a>
+        </article>
+
+        <article class="pricing-card featured">
+          <h3>📖 Amazon</h3>
+          <div class="price-big">€ 14,00</div>
+
+          <ul>
+            <li>Edizione cartacea</li>
+            <li>145 pagine</li>
+            <li>Ordine su Amazon</li>
+          </ul>
+
+          <a class="btn btn-primary" href="https://amzn.eu/d/0gu5PerT" target="_blank" rel="noopener noreferrer">Ordina su Amazon</a>
+        </article>
+
+        <article class="pricing-card">
+          <h3>Rubbettino</h3>
+          <div class="price-big">€ 14,00</div>
+
+          <ul>
+            <li>Edizione cartacea</li>
+            <li>145 pagine</li>
+            <li>Acquisto dall'editore</li>
+          </ul>
+
+          <a class="btn btn-secondary" href="https://www.store.rubbettinoeditore.it/catalogo/il-mestiere-del-sindaco/" target="_blank" rel="noopener noreferrer">Acquista</a>
+        </article>
       </div>
     </section>
   </main>
 
-  <footer>
-    <span>&copy; 2026 Il Mestiere del Sindaco</span>
-    <div>
-      <a href="#privacy" id="openPrivacyBtn">Privacy &amp; Cookie Policy</a>
-      &nbsp;|&nbsp;
-      <a href="#" class="cky-banner-element">Preferenze Cookie</a>
-    </div>
-  </footer>
+  <!-- OVERLAY MODAL CONTAINING CODEPEN 3D GALLERY -->
+  <div class="gallery-modal" id="galleryModal" role="dialog" aria-modal="true" aria-labelledby="galleryModalTitle">
+    <div class="gallery-backdrop" id="galleryBackdrop"></div>
+    <div class="gallery-dialog">
+      <div class="gallery-dialog-header">
+        <h3 id="galleryModalTitle">Galleria Multimediale e Rassegna Stampa (/images/)</h3>
+        <button type="button" class="gallery-close-btn" id="closeGalleryBtn" aria-label="Chiudi galleria">&times;</button>
+      </div>
+      
+      <div class="gallery-viewport">
+        <div class="demo__gallery" id="gallery3DGrid"></div>
+      </div>
 
-  <!-- Popup Galleria -->
-  <div id="galleryModal" class="media-modal" role="dialog" aria-modal="true">
-    <div class="media-modal-content">
-      <button type="button" class="modal-close" id="closeGalleryBtn" aria-label="Chiudi galleria">&times;</button>
-      <!-- Sostituisci src con l'immagine della galleria -->
-      <img id="galleryImage" src="galleria-1.jpg" alt="Galleria fotografica" />
-    </div>
-  </div>
-
-  <!-- Popup Intervista YouTube -->
-  <div id="youtubeModal" class="media-modal" role="dialog" aria-modal="true">
-    <div class="media-modal-content">
-      <button type="button" class="modal-close" id="closeYoutubeBtn" aria-label="Chiudi video">&times;</button>
-      <div class="video-wrapper">
-        <!-- Sostituisci VIDEO_ID con l'ID del tuo video YouTube -->
-        <iframe id="youtubeFrame" src="" data-src="https://www.youtube.com/embed/VIDEO_ID?autoplay=1" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+      <!-- Expanded Media Overlay -->
+      <div class="gallery-expanded-view" id="galleryExpandedView">
+        <button class="gallery-nav-btn gallery-nav-left" id="prevMediaBtn" aria-label="Precedente">&lsaquo;</button>
+        <div id="expandedMediaContainer"></div>
+        <div class="gallery-expanded-controls">
+          <a class="gallery-link-btn" id="externalArticleBtn" href="#" target="_blank" rel="noopener noreferrer" style="display: none;">🔗 Leggi Articolo Originale</a>
+          <button class="gallery-expanded-close" id="closeExpandedBtn">Chiudi Vista</button>
+        </div>
+        <button class="gallery-nav-btn gallery-nav-right" id="nextMediaBtn" aria-label="Successivo">&rsaquo;</button>
       </div>
     </div>
   </div>
 
-  <!-- Popup Privacy & Cookie Policy -->
-  <div id="privacyModal" class="privacy-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="privacyModalTitle">
-    <div class="privacy-modal-box">
-      <div class="privacy-modal-header">
-        <h2 id="privacyModalTitle">Privacy &amp; Cookie Policy</h2>
-        <button type="button" id="closePrivacyBtn" class="privacy-close-btn" aria-label="Chiudi informativa">&times;</button>
+  <!-- POPUP DEDICATO PER INTERVISTA YOUTUBE -->
+  <div class="yt-modal" id="youtubeModal" role="dialog" aria-modal="true" aria-labelledby="ytModalTitle">
+    <div class="yt-backdrop" id="ytBackdrop"></div>
+    <div class="yt-dialog">
+      <div class="gallery-dialog-header">
+        <h3 id="ytModalTitle">🎬 Intervista Video — Il Mestiere del Sindaco</h3>
+        <button type="button" class="gallery-close-btn" id="closeYoutubeBtn" aria-label="Chiudi video">&times;</button>
       </div>
-      <div class="privacy-modal-body">
+      <div class="yt-video-wrapper">
+        <iframe
+          id="youtubeIframe"
+          src=""
+          title="Intervista video su YouTube - Il Mestiere del Sindaco"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen>
+        </iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- POPUP DEDICATO PER PRIVACY & COOKIE POLICY -->
+  <div class="privacy-modal" id="privacyModal" role="dialog" aria-modal="true" aria-labelledby="privacyModalTitle">
+    <div class="privacy-backdrop" id="privacyBackdrop"></div>
+    <div class="privacy-dialog">
+      <div class="gallery-dialog-header">
+        <h3 id="privacyModalTitle">Privacy &amp; Cookie Policy</h3>
+        <button type="button" class="gallery-close-btn" id="closePrivacyBtn" aria-label="Chiudi informativa">&times;</button>
+      </div>
+      <div class="privacy-body">
         <p><strong>Ultimo aggiornamento:</strong> Dicembre 2026</p>
         <p>La presente informativa descrive le modalità di gestione del sito web <strong>ilmestieredelsindaco.com</strong> in riferimento al trattamento dei dati personali degli utenti che lo consultano, ai sensi dell'art. 13 del Regolamento (UE) 2016/679 (GDPR).</p>
 
-        <h3>1. Titolare del trattamento</h3>
+        <h4>1. Titolare del trattamento</h4>
         <p>Il Titolare del trattamento è <strong>Giancarlo Volpe</strong>, contattabile all'indirizzo email: <strong><a href="mailto:gcfox38@gmail.com">gcfox38@gmail.com</a></strong>.</p>
 
-        <h3>2. Tipologia di dati trattati</h3>
+        <h4>2. Tipologia di dati trattati</h4>
         <ul>
           <li><strong>Dati di navigazione:</strong> i sistemi informatici e l'infrastruttura di hosting (GitHub Pages) acquisiscono alcuni dati tecnici impliciti nella trasmissione Internet (es. indirizzo IP, tipo di browser, orario della richiesta) necessari all'erogazione sicura delle pagine.</li>
-          <li><strong>Dati statistici anonimizzati e interazioni:</strong> previo consenso esplicito tramite banner cookie, il sito utilizza Google Tag Manager e Google Analytics 4 per rilevare statistiche aggregate sulle visite e sui clic effettuati sugli elementi della pagina.</li>
+          <li><strong>Dati statistici e interazioni:</strong> previo consenso esplicito tramite banner cookie, il sito utilizza Google Tag Manager e Google Analytics 4 per rilevare statistiche aggregate sulle visite e sui clic effettuati sugli elementi della pagina.</li>
           <li><strong>Nessun modulo di registrazione:</strong> il sito non raccoglie direttamente nomi, indirizzi email o dati di pagamento.</li>
         </ul>
 
-        <h3>3. Cookie e gestione del consenso (Consent Mode v2)</h3>
+        <h4>3. Cookie e gestione del consenso (Consent Mode v2)</h4>
         <p>Il sito utilizza la piattaforma <strong>CookieYes</strong> per gestire le preferenze sui cookie:</p>
         <ul>
-          <li><strong>Cookie tecnici / necessari:</strong> indispensabili per memorizzare la scelta espressa dall'utente sul banner e garantire il funzionamento del sito. Non richiedono consenso preventivo.</li>
+          <li><strong>Cookie tecnici / necessari:</strong> indispensabili per memorizzare la scelta espressa dall'utente sul banner e garantire il funzionamento del sito.</li>
           <li><strong>Cookie analitici (Google Analytics 4):</strong> attivati esclusivamente dopo il consenso esplicito ("Accetta tutto"). In caso di rifiuto, i cookie statistici restano disattivati.</li>
         </ul>
         <p>Puoi modificare o revocare il tuo consenso in qualsiasi momento cliccando su <a href="#" class="cky-banner-element">Gestisci preferenze cookie</a>.</p>
 
-        <h3>4. Link verso siti esterni</h3>
+        <h4>4. Link verso siti esterni</h4>
         <p>Il sito contiene collegamenti verso piattaforme esterne (es. Amazon, Coop, Rubbettino, testate giornalistiche e YouTube). Cliccando su tali link l'utente viene reindirizzato a servizi di terze parti, regolati dalle rispettive informative sulla privacy.</p>
 
-        <h3>5. Diritti dell'interessato</h3>
-        <p>Ai sensi degli artt. 15-22 del GDPR, l'utente ha il diritto di chiedere al Titolare l'accesso ai propri dati, la rettifica, la cancellazione, la limitazione o l'opposizione al trattamento scrivendo al recapito indicato al punto 1, nonché di proporre reclamo al Garante per la protezione dei dati personali.</p>
+        <h4>5. Diritti dell'interessato</h4>
+        <p>Ai sensi degli artt. 15-22 del GDPR, l'utente ha il diritto di chiedere al Titolare l'accesso ai propri dati, la rettifica, la cancellazione, la limitazione o l'opposizione al trattamento scrivendo a <strong><a href="mailto:gcfox38@gmail.com">gcfox38@gmail.com</a></strong>, nonché di proporre reclamo al Garante per la protezione dei dati personali.</p>
       </div>
     </div>
   </div>
 
+  <footer>
+    <div class="container footer-inner">
+      <div><strong>Il Mestiere del Sindaco</strong> © 2026</div>
+
+      <div class="footer-links">
+        <a href="#privacy" id="openPrivacyBtn">Privacy</a>
+        <a href="#contatti" id="openContactBtn">Contatti</a>
+      </div>
+    </div>
+  </footer>
+
   <script>
-    $(document).ready(function () {
-      // Cambio tema
-      $('#themeToggle').on('click', function () {
-        $('body').toggleClass('dark-theme');
-      });
-
-      // Popup Galleria
-      $('#openGalleryBtn').on('click', function () {
-        $('#galleryModal').addClass('open');
-      });
-
-      $('#closeGalleryBtn, #galleryModal').on('click', function (e) {
-        if (e.target === this) {
-          $('#galleryModal').removeClass('open');
-        }
-      });
-
-      // Popup YouTube
-      $('#openYoutubeBtn').on('click', function () {
-        const frame = $('#youtubeFrame');
-        frame.attr('src', frame.data('src'));
-        $('#youtubeModal').addClass('open');
-      });
-
-      $('#closeYoutubeBtn, #youtubeModal').on('click', function (e) {
-        if (e.target === this) {
-          $('#youtubeModal').removeClass('open');
-          $('#youtubeFrame').attr('src', '');
-        }
-      });
-    });
-
-    // Popup Privacy Policy
     (function () {
-      const modal = document.getElementById('privacyModal');
-      const openBtn = document.getElementById('openPrivacyBtn');
-      const closeBtn = document.getElementById('closePrivacyBtn');
+      const root = document.documentElement;
+      const toggle = document.getElementById("themeToggle");
+      const label = document.getElementById("themeLabel");
+      const hamburger = document.getElementById("hamburgerBtn");
+      const mobileMenu = document.getElementById("mobileMenu");
+
+      /* Theme toggle logic */
+      function applyTheme(theme) {
+        root.setAttribute("data-theme", theme);
+        label.textContent = theme === "dark" ? "Dark" : "Light";
+      }
+
+      const savedTheme = localStorage.getItem("ims-theme");
+      const preferredTheme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+
+      applyTheme(savedTheme || preferredTheme);
+
+      toggle.addEventListener("click", function () {
+        const nextTheme = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        applyTheme(nextTheme);
+        localStorage.setItem("ims-theme", nextTheme);
+      });
+
+      /* Mobile menu logic */
+      hamburger.addEventListener("click", function () {
+        const isOpen = mobileMenu.classList.toggle("open");
+
+        hamburger.setAttribute("aria-expanded", String(isOpen));
+        hamburger.setAttribute("aria-label", isOpen ? "Chiudi il menu" : "Apri il menu");
+      });
+
+      mobileMenu.querySelectorAll("a").forEach(function (link) {
+        link.addEventListener("click", function () {
+          mobileMenu.classList.remove("open");
+          hamburger.setAttribute("aria-expanded", "false");
+          hamburger.setAttribute("aria-label", "Apri il menu");
+        });
+      });
+
+      /* YouTube Popup Logic (Separato dalla Galleria) */
+      const youtubeVideoId = "JBWAsjvje1I";
+      const ytModal = document.getElementById("youtubeModal");
+      const ytIframe = document.getElementById("youtubeIframe");
+      const openYtBtn = document.getElementById("openYoutubeBtn");
+      const closeYtBtn = document.getElementById("closeYoutubeBtn");
+      const ytBackdrop = document.getElementById("ytBackdrop");
+
+      function openYoutubeModal() {
+        ytIframe.src = "https://www.youtube.com/embed/" + youtubeVideoId + "?autoplay=1&rel=0";
+        ytModal.classList.add("active");
+        document.body.classList.add("modal-open");
+      }
+
+      function closeYoutubeModal() {
+        ytModal.classList.remove("active");
+        document.body.classList.remove("modal-open");
+        ytIframe.src = "";
+      }
+
+      openYtBtn.addEventListener("click", openYoutubeModal);
+      closeYtBtn.addEventListener("click", closeYoutubeModal);
+      ytBackdrop.addEventListener("click", closeYoutubeModal);
+
+      /* Privacy Popup Logic */
+      const privacyModal = document.getElementById("privacyModal");
+      const openPrivacyBtn = document.getElementById("openPrivacyBtn");
+      const closePrivacyBtn = document.getElementById("closePrivacyBtn");
+      const privacyBackdrop = document.getElementById("privacyBackdrop");
+      const openContactBtn = document.getElementById("openContactBtn");
 
       function openPrivacyModal(e) {
         if (e) e.preventDefault();
-        modal.classList.add('active');
-        document.body.style.overflow = 'hidden';
+        privacyModal.classList.add("active");
+        document.body.classList.add("modal-open");
       }
 
       function closePrivacyModal() {
-        modal.classList.remove('active');
-        document.body.style.overflow = '';
-        if (window.location.hash === '#privacy') {
-          history.replaceState(null, '', window.location.pathname + window.location.search);
+        privacyModal.classList.remove("active");
+        document.body.classList.remove("modal-open");
+        if (window.location.hash === "#privacy") {
+          history.replaceState(null, "", window.location.pathname + window.location.search);
         }
       }
 
-      if (openBtn) openBtn.addEventListener('click', openPrivacyModal);
-      if (closeBtn) closeBtn.addEventListener('click', closePrivacyModal);
+      if (openPrivacyBtn) openPrivacyBtn.addEventListener("click", openPrivacyModal);
+      if (openContactBtn) {
+        openContactBtn.addEventListener("click", function (e) {
+          e.preventDefault();
+          window.location.href = "mailto:gcfox38@gmail.com";
+        });
+      }
+      if (closePrivacyBtn) closePrivacyBtn.addEventListener("click", closePrivacyModal);
+      if (privacyBackdrop) privacyBackdrop.addEventListener("click", closePrivacyModal);
 
-      modal.addEventListener('click', function (e) {
-        if (e.target === modal) closePrivacyModal();
+      if (window.location.hash === "#privacy") {
+        openPrivacyModal();
+      }
+      window.addEventListener("hashchange", function () {
+        if (window.location.hash === "#privacy") openPrivacyModal();
       });
 
-      document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape') {
-          if (modal.classList.contains('active')) closePrivacyModal();
-          document.getElementById('galleryModal').classList.remove('open');
-          const ytModal = document.getElementById('youtubeModal');
-          if (ytModal.classList.contains('open')) {
-            ytModal.classList.remove('open');
-            document.getElementById('youtubeFrame').src = '';
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") {
+          if (privacyModal.classList.contains("active")) {
+            closePrivacyModal();
+          } else if (ytModal.classList.contains("active")) {
+            closeYoutubeModal();
           }
         }
       });
-
-      if (window.location.hash === '#privacy') {
-        openPrivacyModal();
-      }
-      window.addEventListener('hashchange', function () {
-        if (window.location.hash === '#privacy') openPrivacyModal();
-      });
     })();
+
+    /* 3D Gallery Script with Articles Integration */
+    $(document).ready(function() {
+      var mediaList = [
+        { type: "article", src: "images/articolo_nicolaporro.jpg", url: "https://www.nicolaporro.it/milanoquotidiano/il-mestiere-del-sindaco-il-manuale-di-sopravvivenza-per-amministratori-locali-di-giancarlo-volpe/" },
+        { type: "article", src: "images/articolo_affaritaliani.jpg", url: "https://www.affaritaliani.it/milano/sindaco-chi-te-lha-fatto-fare-il-manuale-di-sopravvivenza-di-giancarlo-volpe-per-donne-e-uomini-in-fascia-tricolore.html" },
+        { type: "image", src: "images/canottieri001.jpg" },
+        { type: "image", src: "images/canottieri002.jpg" },
+        { type: "image", src: "images/canottieri003.jpg" },
+        { type: "image", src: "images/canottieri004.jpg" },
+        { type: "image", src: "images/locandinca_Cascina.jpg" },
+        { type: "image", src: "images/PresidenteAnci-sindaco-Napoli-Manfredi.jpg" },
+        { type: "image", src: "images/rz01.jpg" },
+        { type: "image", src: "images/rz02.jpg" },
+        { type: "image", src: "images/rz03.jpg" },
+        { type: "image", src: "images/rz04.jpg" },
+        { type: "image", src: "images/rz05.jpg" },
+        { type: "image", src: "images/rz06.jpg" },
+        { type: "image", src: "images/rz07.jpg" },
+        { type: "image", src: "images/rz08.jpg" },
+        { type: "image", src: "images/rz09.jpg" },
+        { type: "image", src: "images/rz11.jpg" },
+        { type: "image", src: "images/rz12.jpg" },
+        { type: "image", src: "images/Peschiera_07.jpg" },
+        { type: "image", src: "images/Peschiera_06.jpg" },
+        { type: "image", src: "images/Peschiera_05.jpg" },
+        { type: "image", src: "images/Peschiera_04.jpg" },
+        { type: "image", src: "images/Peschiera_03.jpg" },
+        { type: "image", src: "images/Peschiera_02.jpg" },
+        { type: "image", src: "images/Peschiera_01.jpg" },
+        { type: "video", src: "images/rzvideo01.mp4" }
+      ];
+
+      var currentIndex = -1;
+      var $grid = $("#gallery3DGrid");
+
+      // Render grid tiles
+      mediaList.forEach(function(item, index) {
+        var $tile = $('<div class="demo__placeholder"></div>');
+        if (item.type === "image" || item.type === "article") {
+          $tile.css("background-image", "url('" + item.src + "')");
+          if (item.type === "article") {
+            $tile.addClass("article-tile");
+          }
+        } else {
+          $tile.addClass("video-tile").css("background", "#1e293b");
+        }
+        $tile.data("index", index);
+        $grid.append($tile);
+      });
+
+      // Render media in expanded view
+      function renderExpandedMedia(index) {
+        if (index < 0 || index >= mediaList.length) return;
+        var item = mediaList[index];
+        var $container = $("#expandedMediaContainer").empty();
+        var $linkBtn = $("#externalArticleBtn");
+
+        if (item.type === "image" || item.type === "article") {
+          $container.append('<img class="gallery-expanded-content" src="' + item.src + '" alt="Media Expanded">');
+        } else {
+          $container.append('<video class="gallery-expanded-content" controls autoplay><source src="' + item.src + '" type="video/mp4"></video>');
+        }
+
+        // Handle external link button for articles
+        if (item.type === "article" && item.url) {
+          $linkBtn.attr("href", item.url).show();
+        } else {
+          $linkBtn.hide();
+        }
+
+        // Arrow boundary checks
+        $("#prevMediaBtn").toggle(index > 0);
+        $("#nextMediaBtn").toggle(index < mediaList.length - 1);
+      }
+
+      // Arrow navigation click handlers
+      $("#prevMediaBtn").on("click", function(e) {
+        e.stopPropagation();
+        if (currentIndex > 0) {
+          currentIndex--;
+          renderExpandedMedia(currentIndex);
+        }
+      });
+
+      $("#nextMediaBtn").on("click", function(e) {
+        e.stopPropagation();
+        if (currentIndex < mediaList.length - 1) {
+          currentIndex++;
+          renderExpandedMedia(currentIndex);
+        }
+      });
+
+      // Modal Controls
+      function openModal() {
+        $("#galleryModal").addClass("active");
+        $("body").addClass("modal-open");
+      }
+
+      function closeModal() {
+        $("#galleryModal").removeClass("active");
+        $("body").removeClass("modal-open");
+        closeExpandedView();
+      }
+
+      $(".open-gallery-trigger").on("click", function(e) {
+        e.preventDefault();
+        openModal();
+      });
+
+      $("#closeGalleryBtn, #galleryBackdrop").on("click", closeModal);
+
+      // Tile click handler
+      $(document).on("click", ".demo__placeholder", function() {
+        currentIndex = $(this).data("index");
+        renderExpandedMedia(currentIndex);
+        $("#galleryExpandedView").addClass("active");
+      });
+
+      function closeExpandedView() {
+        $("#galleryExpandedView").removeClass("active");
+        $("#expandedMediaContainer").empty();
+        $("#externalArticleBtn").hide();
+        currentIndex = -1;
+      }
+
+      $("#closeExpandedBtn").on("click", closeExpandedView);
+
+      // Keyboard arrow and escape controls
+      $(document).on("keydown", function(e) {
+        if (!$("#galleryModal").hasClass("active")) return;
+
+        if ($("#galleryExpandedView").hasClass("active")) {
+          if (e.key === "ArrowLeft" && currentIndex > 0) {
+            currentIndex--;
+            renderExpandedMedia(currentIndex);
+          } else if (e.key === "ArrowRight" && currentIndex < mediaList.length - 1) {
+            currentIndex++;
+            renderExpandedMedia(currentIndex);
+          } else if (e.key === "Escape") {
+            closeExpandedView();
+          }
+        } else if (e.key === "Escape") {
+          closeModal();
+        }
+      });
+    });
   </script>
 </body>
 </html>
