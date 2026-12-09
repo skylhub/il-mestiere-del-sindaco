@@ -1069,6 +1069,7 @@
           <a href="#indice">Indice</a>
           <a href="#autore">Autore</a>
           <a href="#acquista">Acquista</a>
+          <a href="#contatti" class="open-contact-trigger">Contatti</a>
         </div>
 
         <button class="theme-toggle" id="themeToggle" type="button" aria-label="Cambia tema">
@@ -1086,6 +1087,7 @@
     <a href="#indice">Indice</a>
     <a href="#autore">Autore</a>
     <a href="#acquista">Acquista</a>
+    <a href="#contatti" class="open-contact-trigger">Contatti</a>
   </div>
 
   <section class="hero" id="top">
@@ -1518,6 +1520,12 @@
       });
 
       /* Mobile menu logic */
+      function closeMobileMenu() {
+        mobileMenu.classList.remove("open");
+        hamburger.setAttribute("aria-expanded", "false");
+        hamburger.setAttribute("aria-label", "Apri il menu");
+      }
+
       hamburger.addEventListener("click", function () {
         const isOpen = mobileMenu.classList.toggle("open");
 
@@ -1525,12 +1533,8 @@
         hamburger.setAttribute("aria-label", isOpen ? "Chiudi il menu" : "Apri il menu");
       });
 
-      mobileMenu.querySelectorAll("a").forEach(function (link) {
-        link.addEventListener("click", function () {
-          mobileMenu.classList.remove("open");
-          hamburger.setAttribute("aria-expanded", "false");
-          hamburger.setAttribute("aria-label", "Apri il menu");
-        });
+      mobileMenu.querySelectorAll("a:not(.open-contact-trigger)").forEach(function (link) {
+        link.addEventListener("click", closeMobileMenu);
       });
 
       /* YouTube Popup Logic (Separato dalla Galleria) */
@@ -1560,7 +1564,7 @@
       /* Contact Popup Logic & Web3Forms Submission */
       const WEB3FORMS_ACCESS_KEY = "78ec26df-bcef-4bd4-8f41-720cb402095c";
       const contactModal = document.getElementById("contactModal");
-      const openContactBtn = document.getElementById("openContactBtn");
+      const openContactTriggers = document.querySelectorAll(".open-contact-trigger, #openContactBtn");
       const closeContactBtn = document.getElementById("closeContactBtn");
       const contactBackdrop = document.getElementById("contactBackdrop");
       const contactForm = document.getElementById("contactForm");
@@ -1569,6 +1573,7 @@
 
       function openContactModal(e) {
         if (e) e.preventDefault();
+        closeMobileMenu();
         contactStatus.className = "contact-status";
         contactStatus.textContent = "";
         contactModal.classList.add("active");
@@ -1585,7 +1590,9 @@
         }
       }
 
-      if (openContactBtn) openContactBtn.addEventListener("click", openContactModal);
+      openContactTriggers.forEach(function (trigger) {
+        trigger.addEventListener("click", openContactModal);
+      });
       if (closeContactBtn) closeContactBtn.addEventListener("click", closeContactModal);
       if (contactBackdrop) contactBackdrop.addEventListener("click", closeContactModal);
 
