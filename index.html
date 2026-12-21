@@ -1876,5 +1876,33 @@
       });
     });
   </script>
+<script>
+  (function () {
+    document.addEventListener("click", function (e) {
+      var target = e.target.closest("a, button");
+      if (!target) return;
+
+      var href = target.getAttribute("href") || "";
+      var store = null;
+
+      if (href.indexOf("amzn.eu") !== -1 || href.indexOf("amazon.it") !== -1) store = "amazon";
+      else if (href.indexOf("librerie.coop") !== -1) store = "coop";
+      else if (href.indexOf("rubbettinoeditore.it") !== -1) store = "rubbettino";
+      else if (target.closest(".hero-actions") && href === "#acquista") store = "hero_cta";
+      else if (target.closest(".hero-card") && href === "#acquista") store = "cover_cta";
+
+      if (!store) return;
+
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({
+        event: "purchase_book_click",
+        store: store,
+        link_url: href
+      });
+    });
+  })();
+</script>
+</body>
+  
 </body>
 </html>
